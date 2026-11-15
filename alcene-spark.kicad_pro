@@ -267,7 +267,7 @@
     "pinned_symbol_libs": []
   },
   "meta": {
-    "filename": "ESP32_S3_N64R8.kicad_pro",
+    "filename": "alcene-spark.kicad_pro",
     "version": 3
   },
   "net_settings": {
@@ -344,10 +344,13 @@
       "+5V": [
         "Power"
       ],
-      "GND": [
-        "Power"
+      "ESP_USB_D+": [
+        "USB_Diff"
       ],
-      "VBUS": [
+      "ESP_USB_D-": [
+        "USB_Diff"
+      ],
+      "GND": [
         "Power"
       ],
       "Net-(D1-Pad2)": [
@@ -359,11 +362,8 @@
       "USB_D-": [
         "USB_Diff"
       ],
-      "ESP_USB_D+": [
-        "USB_Diff"
-      ],
-      "ESP_USB_D-": [
-        "USB_Diff"
+      "VBUS": [
+        "Power"
       ]
     },
     "netclass_patterns": []
@@ -385,8 +385,8 @@
     "legacy_lib_list": [],
     "top_level_sheets": [
       {
-        "filename": "ESP32_S3_N64R8.kicad_sch",
-        "name": "ESP32_S3_N64R8",
+        "filename": "alcene-spark.kicad_sch",
+        "name": "alcene-spark",
         "uuid": "00000000-0000-0000-0000-000000000000"
       }
     ]
