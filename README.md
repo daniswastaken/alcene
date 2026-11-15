@@ -61,6 +61,12 @@ This branch contains all KiCad files for the **Alcene Spark** custom PCB board. 
 | :---: | :---: |
 | ![Left](./docs/pcb-left.png) | ![Right](./docs/pcb-right.png) |
 
+### Hardware Notes
+
+- **TFT `J1` Jumper (Required for 3.3V operation):** When using a 2.8" ILI9341/XPT2046 TFT module on `J2`, solder-bridge the **`J1`** jumper on the back of the display module so `VCC` bypasses the display's onboard 5V-to-3.3V LDO. The `+3V3_TFT` rail supplies regulated `3.3 V` directly from `U5` (`AP2112K-3.3`).
+- **`J5` External `3V3` Header Limit:** Both `+3V3` (ESP32-S3 + CH340C) and `+3V3_TFT` (TFT display + backlight) use independent `600 mA` `AP2112K-3.3` LDOs (`U2` and `U5`). When powering external circuitry from `3V3` on header `J5`, keep continuous external load within `~200 mA` so `U2` retains sufficient current margin alongside ESP32-S3 Wi-Fi/BLE TX bursts.
+- **USB Flashing:** `J1` (USB-C) connects through `CH340C` (`U3`) to UART0 (`U0TXD`/`U0RXD`) with automatic `DTR`/`RTS` auto-reset (`Q1`/`Q2`). Native USB (`IO19`/`IO20`) is available on `TP1`/`TP2` test pads.
+
 ## License
 
 MIT — see [`LICENSE`](LICENSE). Copyright (c) 2026 Handaru Daniswara.

@@ -1189,4 +1189,5 @@
     )
 
     (stroke (width 0.000000) (type solid)) (fill solid) (layer "F.SilkS") (uuid 108bfb37-e652-4026-a12f-a1eba2c9d5f6))
+  (fp_rect (start -27.9 -7.45) (end 27.9 7.45) (stroke (width 0.05) (type solid)) (fill none) (layer "F.CrtYd"))
 )
