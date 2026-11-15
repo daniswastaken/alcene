@@ -61,9 +61,6 @@ This branch contains all KiCad files for the **Alcene Spark** custom PCB board. 
 | :---: | :---: |
 | ![Left](./docs/pcb-left.png) | ![Right](./docs/pcb-right.png) |
 
-### Schematic
-![Alcene Spark Schematic](./docs/schematic.svg)
-
 ## License
 
 MIT — see [`LICENSE`](LICENSE). Copyright (c) 2026 Handaru Daniswara.
