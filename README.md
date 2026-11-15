@@ -44,6 +44,26 @@ This branch contains all KiCad files for the **Alcene Spark** custom PCB board. 
 <h1 align="center">Board Files</h1>
 <p align="center">KiCad project files for the Alcene Spark PCB board.</p>
 
+### 3D Previews
+
+#### Isometric
+![Alcene Spark Isometric](./docs/pcb-iso.png)
+
+| Top | Bottom |
+| :---: | :---: |
+| ![Top](./docs/pcb-top.png) | ![Bottom](./docs/pcb-bottom.png) |
+
+| Front | Back |
+| :---: | :---: |
+| ![Front](./docs/pcb-front.png) | ![Back](./docs/pcb-back.png) |
+
+| Left | Right |
+| :---: | :---: |
+| ![Left](./docs/pcb-left.png) | ![Right](./docs/pcb-right.png) |
+
+### Schematic
+![Alcene Spark Schematic](./docs/schematic.svg)
+
 ## License
 
 MIT — see [`LICENSE`](LICENSE). Copyright (c) 2026 Handaru Daniswara.
