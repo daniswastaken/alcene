@@ -12,9 +12,9 @@
   <img width="100%" src="./docs/banner.avif" alt="alcene.ai banner" />
 </picture>
 
-<h1 align="center">alcene.ai</h1>
+<h1 align="center">alcene.ai — Paper</h1>
 
-<p align="center">Lightweight embedded AI inference built from the ground up.</p>
+<p align="center">Alcene research paper branch documentation, paper assets, and supporting material.</p>
 
 <p align="center">
   <img alt="Status" src="https://img.shields.io/badge/Status-Live-8b5cf6?style=flat&logo=data:image/svg%2Bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmZmZmYiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cGF0aCBkPSJNNC41IDE2LjVjLTEuNSAxLjI2LTIgNS0yIDVzMy43NC0uNSA1LTJjLjcxLS44NC43LTIuMTMtLjA5LTIuOTFhMi4xOCAyLjE4IDAgMCAwLTIuOTEtLjA5eiIvPjxwYXRoIGQ9Im0xMiAxNS0zLTNhMjIgMjIgMCAwIDEgMi0zLjk1QTEyLjg4IDEyLjg4IDAgMCAxIDIyIDJjMCAyLjcyLS43OCA3LjUtNiAxMWEyMi4zNSAyMi4zNSAwIDAgMS00IDJ6Ii8+PHBhdGggZD0iTTkgMTJINHMuNTUtMy4wMyAyLTRjMS42Mi0xLjA4IDUgMCA1IDAiLz48cGF0aCBkPSJNMTIgMTV2NXMzLjAzLS41NSA0LTJjMS4wOC0xLjYyIDAtNSAwLTUiLz48L3N2Zz4=&logoColor=white&labelColor=1a1024" />
@@ -23,33 +23,20 @@
 </p>
 
 > [!NOTE]
-> This branch's act as landing page repository for every other Alcene's AI model branches.
+> This branch (`paper`) hosts the Alcene research paper and its supporting assets. The `main` branch hosts the Alcene AI codebase; go there for project context.
 
-> [!TIP]
-> Alcene is focused on **embedded inference model** designed to run AI models with the fewest amount of computational power possible.
+## About This Branch
 
-## What's So Special About This Project?
+This branch contains the Alcene research paper work. See the `main` branch for the Alcene AI project context.
 
-Most inference stacks are heavy: big runtimes, GPU-only paths, server-shaped assumptions. Alcene starts from the opposite end — **ground-up, embedded-first**.
+### Contents
 
-- Embedded: link it in, don't deploy it beside you.
-- Lightweight: small footprint, fast startup, sane defaults.
-- Ground-up: no inherited bloat, every layer earns its place.
+- `README.md` — branch overview and paper documentation
+- `docs/banner.avif` — Alcene banner asset
+- `docs/static/mnist.svg` — MNIST model graphic asset
+- `.gitignore` — ignores local `.opencode/` workspace files
 
-> [!TIP]
-> This is a **small, focused project**. The embedded form factor is permanent. Long-term direction grows toward broad model coverage and production hardening while keeping the **lightweight footprint** intact.
-
-
-<!--------- Released Models Section ----------->
-
-<h1 align="center">Models</h1>
-<p align="center">All released models by Alcene AI.</p>
-
-<p float="center" align="center">
-  <a href="https://github.com/daniswastaken/alcene/tree/mnist">
-    <img width="32%" src="docs/static/mnist.svg" alt="MNIST" />
-  </a>
-</p>
+Paper source, figures, and experiment artifacts belong here as they are added.
 
 ## Star History
 
