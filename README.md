@@ -32,9 +32,11 @@
 > Ousia is a simple general QA model trained on 20B tokens datasets with Tesla T4 GPUs.
 
 ## Overview
+
 TBA
 
 ## Datasets
+
 Datasets used to train and benchmark the models, training data totalling ~20B tokens via sharding.
 
 - [`HuggingFaceFW/fineweb-edu`](https://huggingface.co/datasets/HuggingFaceFW/fineweb-edu) (`sample/100BT`)
@@ -45,6 +47,10 @@ Datasets used to train and benchmark the models, training data totalling ~20B to
   - Procedural arithmetic
   - Concise Python snippets
   - Alcene Ousia identity pairs (TBD)
+
+## Roadmap
+
+Planned development across 2027 timline — see [`ROADMAP.md`](ROADMAP.md) for the full 16-week plan, training stages, and exit gates.
 
 ## License
 
