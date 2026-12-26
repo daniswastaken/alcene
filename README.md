@@ -34,6 +34,18 @@
 ## Overview
 TBA
 
+## Datasets
+Datasets used to train and benchmark the models, training data totalling ~20B tokens via sharding.
+
+- [`HuggingFaceFW/fineweb-edu`](https://huggingface.co/datasets/HuggingFaceFW/fineweb-edu) (`sample/100BT`)
+- [`yahma/alpaca-cleaned`](https://huggingface.co/datasets/yahma/alpaca-cleaned)
+- [`allenai/sciq`](https://huggingface.co/datasets/allenai/sciq)
+- [`HuggingFaceTB/smol-smoltalk`](https://huggingface.co/datasets/HuggingFaceTB/smol-smoltalk)
+- **Synthetic / inline:**
+  - Procedural arithmetic
+  - Concise Python snippets
+  - Alcene Ousia identity pairs (TBD)
+
 ## License
 
 MIT — see [`LICENSE`](LICENSE). Copyright (c) 2026 Handaru Daniswara.
