@@ -12,7 +12,7 @@
 | **W4–8** | [Stage 1a: Pretrain](#phase-3-stage-1a-pretrain-w4-8) | Base pretraining & SFT mix prep | Pretrain the base language model across shards `0..22` while preparing the SFT mix locally. Necessary to build core language understanding, world knowledge, and representation quality that downstream QA depends on. |
 | **W9–10** | [Stage 1b: SFT](#phase-4-stage-1b-sft-w9-10) | FP32 teacher SFT & eval suite | Fine-tune the pretrained base into an FP32 QA teacher and lock the 15-prompt `BENCH_SUITE`. Necessary to teach chat formatting, clean EOS stopping, and create a strong teacher reference for distillation. |
 | **W11–13** | [Stage 2: QAD](#phase-5-stage-2-qad-w11-13) | Quantization-aware distillation | Distill the FP32 teacher into a low-bit quantized student (`Q3_0_G128`, `Q4_0_G128`, `A8`) via STE, KL divergence, and 5-layer cosine loss. Necessary to compress the model into Alcene Spark's memory footprint while preserving QA accuracy. |
-| **W14–16** | [Export & Silicon](#phase-6-export-and-silicon-w14-16) | C parity, flashing & tile tuning | Verify C vs PyTorch numerical parity, flash the packed model onto silicon, and tune `PREFILL_TILE`. Necessary to prove faithful on-device inference and achieve target token throughput over `COM4`. |
+| **W14–16** | [Export & Silicon](#phase-6-export-and-silicon-w14-16) | C parity, flashing & tile tuning | Verify C vs PyTorch numerical parity, flash the packed model onto silicon, and tune `PREFILL_TILE`. Necessary to prove faithful on-device execution and achieve target token throughput over `COM4`. |
 
 ---
 
