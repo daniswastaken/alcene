@@ -47,7 +47,7 @@ Most inference stacks are heavy: big runtimes, GPU-only paths, server-shaped ass
 <p align="center">All released models by Alcene AI.</p>
 
 <p float="center" align="center">
-  <a href="https://github.com/daniswastaken/alcene/tree/mnist">
+  <a href="https://github.com/daniswastaken/alcene/tree/models/mnist">
     <img width="32%" src="docs/static/mnist.svg" alt="MNIST" />
   </a>
 </p>
