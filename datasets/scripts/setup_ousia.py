@@ -4,7 +4,7 @@ import os
 import modal
 
 app = modal.App("setup-ousia")
-vol = modal.volume.from_name("ousia", create_if_missing=True)
+vol = modal.Volume.from_name("ousia", create_if_missing=True)
 
 
 @app.function(volumes={"/data": vol})
