@@ -14,7 +14,7 @@
 
 <h1 align="center">Alcene Ousia</h1>
 
-<p align="center">39.3M SLM build for Alcene Spark compute units.</p>
+<p align="center">39.3M SLM built for Alcene Spark compute units.</p>
 
 <p align="center">
   <img alt="License" src="https://img.shields.io/badge/License-MIT-22c55e?style=flat&logo=data:image/svg%2Bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmZmZmYiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cGF0aCBkPSJtMTYgMTYgMy04IDMgOGMtLjg3LjY1LTEuOTIgMS0zIDFzLTIuMTMtLjM1LTMtMVoiLz48cGF0aCBkPSJtMiAxNiAzLTggMyA4Yy0uODcuNjUtMS45MiAxLTMgMXMtMi4xMy0uMzUtMy0xWiIvPjxwYXRoIGQ9Ik03IDIxaDEwIi8+PHBhdGggZD0iTTEyIDN2MTgiLz48cGF0aCBkPSJNMyA3aDJjMiAwIDUtMSA3LTIgMiAxIDUgMiA3IDJoMiIvPjwvc3ZnPg==&logoColor=white&labelColor=1a1024" />
@@ -26,10 +26,10 @@
 </p>
 
 > [!NOTE]
-> This branch (`models/ousia`) hosts **Alcene Ousia**, a 39.3M parameters Small Language Model.
+> This branch (`models/ousia`) hosts **Alcene Ousia**, a 39.3M-parameter Small Language Model targeting **Alcene Spark** (`ESP32-S3-N16R8`).
 
 > [!TIP]
-> Ousia is a simple general QA model trained on 20B tokens datasets with Tesla T4 GPUs.
+> Ousia is a simple general QA model trained from scratch on 20B tokens using **Modal** (`$30/mo` free credits).
 
 ## Overview
 
@@ -37,20 +37,59 @@ TBA
 
 ## Datasets
 
-Datasets used to train and benchmark the models, training data totalling ~20B tokens via sharding.
+### Tokenizer (`V = 7,680` BPE)
 
-- [`HuggingFaceFW/fineweb-edu`](https://huggingface.co/datasets/HuggingFaceFW/fineweb-edu) (`sample/100BT`)
-- [`yahma/alpaca-cleaned`](https://huggingface.co/datasets/yahma/alpaca-cleaned)
-- [`allenai/sciq`](https://huggingface.co/datasets/allenai/sciq)
-- [`HuggingFaceTB/smol-smoltalk`](https://huggingface.co/datasets/HuggingFaceTB/smol-smoltalk)
-- **Synthetic / inline:**
-  - Procedural arithmetic
-  - Concise Python snippets
-  - Alcene Ousia identity pairs (TBD)
+Trained on a `500M–1.0B` token sample of the Stage 1 Main mix before sharding (`uint16` shards, single-digit `0–9` split).
+
+### Stage 1: Pre-Training (`20.00B` Tokens + `120.0M` Holdout/Replay)
+
+**Main (`18.00B` tokens, `90.0%`):**
+
+| Dataset | Share | Tokens | Notes |
+| :--- | :---: | :---: | :--- |
+| [`karpathy/climbmix-400b-shuffle`](https://huggingface.co/datasets/karpathy/climbmix-400b-shuffle) | `62.5%` | `11.25B` | General text & Q&A (commercial swap: `nvidia/Nemotron-CC-v2.1`) |
+| [`HuggingFaceTB/smollm-corpus`](https://huggingface.co/datasets/HuggingFaceTB/smollm-corpus) (`cosmopedia-v2`) | `25.0%` | `4.50B` | Textbooks |
+| [`nvidia/Nemotron-CC-Math-v1`](https://huggingface.co/datasets/nvidia/Nemotron-CC-Math-v1) (`4plus`) | `6.0%` | `1.08B` | Math (filter heavy LaTeX) |
+| [`nvidia/Nemotron-CC-Code-v1`](https://huggingface.co/datasets/nvidia/Nemotron-CC-Code-v1) | `3.0%` | `0.54B` | Short Python only |
+| [`karpathy/tinystories-gpt4-clean`](https://huggingface.co/datasets/karpathy/tinystories-gpt4-clean) | `2.5%` | `0.45B` | Simple clean English (`< 1` epoch) |
+| Synthetic inline | `1.0%` | `0.18B` | Arithmetic + short Python |
+
+**Annealing (`2.00B` tokens, `10.0%`, during LR decay):**
+
+| Dataset | Share | Tokens |
+| :--- | :---: | :---: |
+| `karpathy/climbmix-400b-shuffle` | `45.0%` | `0.90B` |
+| `HuggingFaceTB/smollm-corpus` (`cosmopedia-v2`) | `35.0%` | `0.70B` |
+| `nvidia/Nemotron-CC-Math-v1` (`4plus`, filtered) | `10.0%` | `0.20B` |
+| `nvidia/Nemotron-CC-Code-v1` (short Python) | `6.0%` | `0.12B` |
+| Synthetic inline | `4.0%` | `0.08B` |
+
+**Holdout & Replay (never trained in Stage 1, sampled at Main ratios):**
+- `val_holdout` (`20.0M` tokens): `12.50M` ClimbMix, `5.00M` Cosmopedia-v2, `1.20M` Math, `0.60M` Code, `0.50M` TinyStories, `0.20M` Synthetic — validation only.
+- `qad_replay` (`100.0M` tokens): `62.50M` ClimbMix, `25.00M` Cosmopedia-v2, `6.00M` Math, `3.00M` Code, `2.50M` TinyStories, `1.00M` Synthetic — Stage 3 QAD replay only.
+
+### Stage 2: SFT (`30.0M` Tokens, Assistant Loss Only)
+
+| Dataset | Share | Tokens | Notes |
+| :--- | :---: | :---: | :--- |
+| [`HuggingFaceTB/smol-smoltalk`](https://huggingface.co/datasets/HuggingFaceTB/smol-smoltalk) | `80.0%` | `24.00M` | Core chat/QA (drop samples `> max_seq_len`, never truncate) |
+| Concise Python snippets | `7.0%` | `2.10M` | Prompt-to-code |
+| Procedural arithmetic | `6.5%` | `1.95M` | Short Q&A |
+| [`allenai/sciq`](https://huggingface.co/datasets/allenai/sciq) | `6.0%` | `1.80M` | Science Q&A (`≤ 2` epochs) |
+| Alcene Ousia identity pairs | `0.5%` | `0.15M` | ~100–200 pairs |
+
+### Stage 3: Mixed 4/3-Bit QAD (`200.0M` Tokens, Logit KL `T = 2.0`)
+
+Fake-quantization locked to deployment map: `Q4_0_G128` (embeddings/LM head/attention), `Q3_0_G128` (FFN), `A8`.
+
+| Source | Share | Tokens | Notes |
+| :--- | :---: | :---: | :--- |
+| Stage 2 SFT mix | `60.0%` | `120.00M` | Assistant-token KL loss |
+| `qad_replay` shard | `40.0%` | `80.00M` | Full-sequence KL loss (`< 1` epoch) |
 
 ## Roadmap
 
-Planned development across 2027 timline — see [`ROADMAP.md`](ROADMAP.md) for the full 16-week plan, training stages, and exit gates.
+Planned 16-week development across 2027 — see [`ROADMAP.md`](ROADMAP.md) for phases, Modal budget, and exit gates.
 
 ## License
 
