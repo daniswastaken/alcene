@@ -25,6 +25,10 @@
   <img alt="Branch" src="https://img.shields.io/badge/Branch-Model%20Weights-ec4899?style=flat&logo=data:image/svg%2Bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmZmZmYiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cGF0aCBkPSJNMTIgMkwyIDdsMTAgNSAxMC01LTEwLTVaIi8+PHBhdGggZD0iTTIgMTdsMTAgNSAxMC01Ii8+PHBhdGggZD0iTTIgMTJsMTAgNSAxMC01Ii8+PC9zdmc+&logoColor=white&labelColor=1a1024" />
 </p>
 
+> [!IMPORTANT]
+> **Archived — moved to [daniswastaken/ousia](https://github.com/daniswastaken/ousia).**
+> This branch is no longer maintained. Active development continues in the standalone repository.
+
 > [!NOTE]
 > This branch (`models/ousia`) hosts **Alcene Ousia**, a 39.3M-parameter Small Language Model targeting **Alcene Spark** (`ESP32-S3-N16R8`).
 
